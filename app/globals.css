@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --burgundy: #2a0e14;
+  --burgundy-2: #3d1420;
+  --wine: #7b1e2b;
+  --gold: #c9a227;
+  --gold-soft: #e8c766;
+  --cream: #f5ead6;
+  --cream-dim: #d8c9a8;
+  --ink: #241016;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(201, 162, 39, 0.16), transparent 55rem),
+    linear-gradient(180deg, var(--burgundy-2), var(--burgundy) 40%);
+  background-color: var(--burgundy);
+  color: var(--cream);
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.font-display { font-family: var(--font-display), Georgia, serif; }
+.font-mono2 { font-family: var(--font-mono), ui-monospace, monospace; }
+
+/* Marquee bulbs */
+.marquee {
+  height: 14px;
+  background-image: radial-gradient(circle, var(--gold-soft) 3.5px, rgba(232, 199, 102, 0.25) 5px, transparent 6px);
+  background-size: 34px 14px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+.marquee-dim {
+  background-image: radial-gradient(circle, rgba(232, 199, 102, 0.55) 3px, transparent 5px);
+}
+
+/* Ticket stub card with perforated edge */
+.ticket {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+.ticket-perf {
+  background-image: linear-gradient(90deg, rgba(36, 16, 22, 0.4) 45%, transparent 45%);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+
+.panel-dark {
+  background: rgba(245, 234, 214, 0.06);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 12px;
+}
+
+.field {
+  width: 100%;
+  border: 1.5px solid rgba(36, 16, 22, 0.35);
+  border-radius: 8px;
+  background: #fffaf0;
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  outline: none;
+}
+.field:focus { border-color: var(--wine); box-shadow: 0 0 0 3px rgba(123, 30, 43, 0.22); }
+.field::placeholder { color: #9a8a72; }
+
+.field-dark {
+  width: 100%;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.8rem 1rem;
+  color: var(--cream);
+  outline: none;
+}
+.field-dark:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25); }
+.field-dark::placeholder { color: rgba(216, 201, 168, 0.6); }
+
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  color: #2a1a05;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0.85rem 1.7rem;
+  box-shadow: 0 6px 18px rgba(201, 162, 39, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-gold:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(201, 162, 39, 0.45); }
+.btn-gold:disabled { opacity: 0.45; transform: none; }
+
+.btn-wine {
+  background: var(--wine);
+  color: var(--cream);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.85rem 1.7rem;
+}
+.btn-wine:hover { background: #932636; }
+.btn-wine:disabled { opacity: 0.45; }
+
+.label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(-46vh) scale(1.35) rotate(8deg); opacity: 0; }
+}
+.reaction-float {
+  position: absolute;
+  bottom: 12%;
+  font-size: 2rem;
+  pointer-events: none;
+  animation: float-up 2.6s ease-out forwards;
+  z-index: 20;
+}
+
+.chat-scroll { scrollbar-width: thin; scrollbar-color: rgba(201, 162, 39, 0.5) transparent; }
